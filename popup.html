@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Synapse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="images/icon48.png" alt="Synapse icon" class="logo">
+      <h1>Synapse</h1>
+    </div>
+    <p class="tagline">Your private, on-device communication aid.</p>
+
+    <div id="aiStatus" class="ai-status">
+      <span class="status-dot loading"></span>
+      <span class="status-text">Checking AI availability...</span>
+    </div>
+
+    <div class="input-wrapper">
+      <textarea id="userInput" rows="3" placeholder="Type keywords or fragments... e.g., water thirsty please"
+        maxlength="200"></textarea>
+      <div class="input-footer">
+        <span id="charCount" class="char-count">0 / 200</span>
+        <button id="clearButton" class="clear-btn" title="Clear input and results">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="recentInputs" class="recent-inputs hidden">
+      <span class="recent-label">Recent:</span>
+      <div id="recentChips" class="recent-chips"></div>
+    </div>
+
+    <div class="tone-selector">
+      <span class="tone-label">Tone:</span>
+      <div class="tone-chips">
+        <button class="tone-chip" data-tone="casual">Casual</button>
+        <button class="tone-chip active" data-tone="polite">Polite</button>
+        <button class="tone-chip" data-tone="formal">Formal</button>
+      </div>
+    </div>
+
+    <button id="generateButton">
+      <span class="button-text">Generate Sentences</span>
+      <span class="spinner hidden"></span>
+    </button>
+
+    <div id="results"></div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path
+            d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z" />
+          <line x1="9" y1="21" x2="15" y2="21" />
+          <line x1="10" y1="23" x2="14" y2="23" />
+        </svg>
+      </div>
+      <p class="empty-title">Enter keywords to get started</p>
+      <p class="empty-examples">Try: "meeting tomorrow reschedule" or "hungry lunch order"</p>
+    </div>
+
+    <p class="privacy-note">
+      <svg class="lock-icon" viewBox="0 0 24 24" fill="currentColor" width="12" height="12">
+        <path
+          d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+      </svg>
+      100% private · Processed on your device
+    </p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
